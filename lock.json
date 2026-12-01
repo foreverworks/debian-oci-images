@@ -43,14 +43,14 @@
       "datasource": "node-version",
       "depName": "node",
       "module": "node",
-      "sha256": "5c063e46bab0fbc1c17cc445d7ff129cbdcd0471be6ed83b6ab864f8143bc864",
+      "sha256": "9d71dc178e15eb59247e7acfc863b1ad501d0c8feffbec81ff775d43cfb0e8f1",
       "signed_by": "node-release-keys",
       "sums_url": "https://nodejs.org/dist/v{version}/SHASUMS256.txt.asc",
       "url": "https://nodejs.org/dist/v{version}/node-v{version}-linux-x64.tar.xz",
       "used_by": [
         "node-26"
       ],
-      "version": "26.13.1"
+      "version": "26.14.0"
     },
     "node-release-keys": {
       "description": "The Node.js release keyring that signs SHASUMS256.txt.asc, which fetch verifies every Node.js tarball against (signed_by). A trust root: moved by hand, as a reviewed diff, so no Renovate datasource.",
