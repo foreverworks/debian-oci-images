@@ -1,7 +1,7 @@
 {
   "debian_snapshots": {
-    "debian": "20261124T202946Z",
-    "debian-security": "20261125T021308Z"
+    "debian": "20261201T023649Z",
+    "debian-security": "20261201T070529Z"
   },
   "inputs": {
     "debian-image-factory": {
