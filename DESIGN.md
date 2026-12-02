@@ -56,6 +56,14 @@ Non-goals:
 Nothing else is in it: no shell tools beyond what the variant brings, no `curl`, no compilers. A user who
 needs more extends the image and gets that package's record in their own SBOM.
 
+**One file on top: apt keeps no caches.** Core carries `/etc/apt/apt.conf.d/docker-clean` from
+`files/core`, the same drop-in Debian's official container images ship. Every `RUN apt-get` in a
+Dockerfile becomes a layer, and without it that layer keeps apt's binary caches (`pkgcache.bin` and
+`srcpkgcache.bin`, about 47 MB each) and the downloaded `.deb` files for good: 42 MB of a 128 MB image
+that added only `curl`. With it apt builds its cache in memory and deletes the packages once dpkg has
+installed them. The package lists in `/var/lib/apt/lists` are still the user's to remove, as the README
+shows, because a multi-stage build may want them.
+
 **`debian` equals `core`.** The OCI image has exactly one layer, and that layer is core's tarball byte for
 byte. So the OCI image and the release asset describe the same bits, the `ancestry` check can compare them
 by digest, and there is no step between "the rootfs we tested" and "the layer you pull". Its command is

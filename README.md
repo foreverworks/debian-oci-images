@@ -129,7 +129,9 @@ problem.
 **`debian`** is Debian 13 reduced to what `apt` needs, plus `ca-certificates` and `tzdata`: 72 Debian
 packages in one layer of about 114 MB. It includes `bash`, `apt`, `perl`, `tar` and `gzip`. It sets
 `LANG=C.UTF-8` and starts `/bin/bash`. Its `apt` sources are Debian's main archive, `trixie-updates` and
-`trixie-security`, with the package lists left out, so run `apt-get update` first.
+`trixie-security`, with the package lists left out, so run `apt-get update` first. Like Debian's
+official image, it carries `/etc/apt/apt.conf.d/docker-clean`, so an `apt-get install` in your image
+leaves no `.deb` files and no `pkgcache.bin` in its layer.
 
 **`node`** is that image plus the Node.js release from nodejs.org, unpacked in `/usr/local`, with the
 `npm` and `npx` that come with it, and one more Debian package, `libatomic1`, which the `node` binary

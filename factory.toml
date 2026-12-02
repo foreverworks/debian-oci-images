@@ -19,6 +19,7 @@ use = "builtin:node-tarball"      # checked against Node.js's signed SHASUMS256.
 [images.core]
 kind = "core"
 packages = ["ca-certificates", "tzdata"]
+files = "files/core"               # copied over the root filesystem: apt keeps no caches in derived layers
 
 [images.debian]
 kind = "oci"

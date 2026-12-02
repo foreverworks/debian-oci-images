@@ -1,0 +1,9 @@
+// Keep apt's caches out of the layers of images built on this one (debian-oci-images#2).
+// Every RUN apt-get in a Dockerfile becomes a layer, and apt's binary caches (pkgcache.bin and
+// srcpkgcache.bin, about 47 MB each) and its downloaded .deb files would stay in it for good.
+// apt then builds its cache in memory, and drops the downloaded packages once dpkg has run.
+// The same file, under the same name, ships in Debian's official container images.
+DPkg::Post-Invoke { "rm -f /var/cache/apt/archives/*.deb /var/cache/apt/archives/partial/*.deb /var/cache/apt/*.bin || true"; };
+APT::Update::Post-Invoke { "rm -f /var/cache/apt/archives/*.deb /var/cache/apt/archives/partial/*.deb /var/cache/apt/*.bin || true"; };
+Dir::Cache::pkgcache "";
+Dir::Cache::srcpkgcache "";
