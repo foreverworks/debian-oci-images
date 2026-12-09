@@ -30,14 +30,14 @@
       "datasource": "node-version",
       "depName": "node",
       "module": "node",
-      "sha256": "2fc22187ff0f84142061112bb34fa8e1f5161172f0735b8aa98ba45917fa2369",
+      "sha256": "e18f625c59096773a08eabc889e41a9b44a265478ca3ad36441b66f8216dde17",
       "signed_by": "node-release-keys",
       "sums_url": "https://nodejs.org/dist/v{version}/SHASUMS256.txt.asc",
       "url": "https://nodejs.org/dist/v{version}/node-v{version}-linux-x64.tar.xz",
       "used_by": [
         "node-24"
       ],
-      "version": "24.23.0"
+      "version": "24.24.0"
     },
     "node-26": {
       "datasource": "node-version",
